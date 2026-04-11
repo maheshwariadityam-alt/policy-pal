@@ -24,8 +24,7 @@ app = FastAPI(title="PolicyPal API", version="1.0.0")
 # Allow React frontend to call this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
