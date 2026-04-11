@@ -78,8 +78,8 @@ export function UploadTab({
           }}
           onDragLeave={() => setIsDragging(false)}
           className={[
-            "relative grid cursor-pointer place-items-center rounded-2xl border-2 border-dashed p-10 text-center transition",
-            isDragging ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-slate-50",
+            "relative group grid cursor-pointer place-items-center rounded-2xl border-2 border-dashed p-10 text-center transition-all duration-300",
+            isDragging ? "border-indigo-400 bg-indigo-500/10 shadow-lg shadow-indigo-500/20" : "border-white/10 bg-slate-950/40 hover:bg-slate-900/60 hover:border-white/20",
           ].join(" ")}
         >
           <input
@@ -91,18 +91,18 @@ export function UploadTab({
           />
 
           <div className="grid gap-2">
-            <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-900/80 shadow-inner ring-1 ring-white/10 group-hover:scale-110 transition-transform duration-300">
               <span className="text-xl" aria-hidden="true">
                 📂
               </span>
             </div>
-            <div className="text-sm font-semibold text-slate-900">
+            <div className="text-sm font-semibold text-slate-200">
               {fileName ? `Uploaded: ${fileName}` : "Drag & drop your file here"}
             </div>
             <div className="text-xs text-slate-500">or click to browse</div>
             {uploading ? (
               <div className="mt-2 inline-flex items-center justify-center">
-                <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
+                <span className="inline-flex items-center gap-2 rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/10 shadow-lg">
                   <Spinner className="h-3.5 w-3.5" /> Uploading…
                 </span>
               </div>
@@ -112,7 +112,7 @@ export function UploadTab({
 
         <div className="mt-6 grid gap-3">
           <div className="flex items-center justify-between">
-            <div className="text-sm font-semibold text-slate-900">Or paste policy text</div>
+            <div className="text-sm font-semibold text-slate-200">Or paste policy text</div>
             <div className="text-xs text-slate-500">
               {stats.chars.toLocaleString()} chars • {stats.lines.toLocaleString()} lines
             </div>
@@ -125,13 +125,13 @@ export function UploadTab({
             className="pp-textarea"
           />
 
-          <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
-            <div className="font-semibold">No policy handy?</div>
-            <div className="mt-1 text-amber-800">
+          <div className="rounded-2xl bg-amber-500/10 p-4 text-sm text-amber-200 ring-1 ring-amber-500/20 backdrop-blur-sm">
+            <div className="font-semibold text-amber-400">No policy handy?</div>
+            <div className="mt-1 text-amber-200/80">
               Use the sample:
               <button
                 type="button"
-                className="ml-2 inline-flex items-center rounded-xl bg-white px-3 py-1 text-xs font-semibold text-amber-900 ring-1 ring-amber-200 hover:bg-amber-50"
+                className="ml-2 inline-flex items-center rounded-xl bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-100 ring-1 ring-amber-500/30 hover:bg-amber-500/30 transition cursor-pointer"
                 onClick={() => setPasteText(SAMPLE_TEXT)}
               >
                 Paste sample

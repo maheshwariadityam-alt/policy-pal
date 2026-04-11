@@ -47,9 +47,9 @@ export function DictionaryTab({ setError }) {
 
         <div className="grid gap-4 md:grid-cols-2">
           {terms.map((t) => (
-            <div key={t.term} className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-              <div className="text-sm font-semibold text-slate-900">{t.term}</div>
-              <div className="mt-2 text-sm leading-relaxed text-slate-600">{t.definition}</div>
+            <div key={t.term} className="rounded-2xl bg-slate-900/60 p-5 ring-1 ring-white/10">
+              <div className="text-sm font-semibold text-slate-100">{t.term}</div>
+              <div className="mt-2 text-sm leading-relaxed text-slate-400">{t.definition}</div>
             </div>
           ))}
         </div>

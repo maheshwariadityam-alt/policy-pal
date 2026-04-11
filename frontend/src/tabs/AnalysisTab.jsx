@@ -11,7 +11,7 @@ function RiskBadge({ level }) {
 function List({ items }) {
   const safe = Array.isArray(items) ? items : [];
   return (
-    <ul className="ml-5 list-disc space-y-2 text-sm text-slate-700">
+    <ul className="ml-5 list-disc space-y-2 text-sm text-slate-300">
       {safe.map((x, i) => (
         <li key={i}>{x}</li>
       ))}
@@ -67,13 +67,13 @@ export function AnalysisTab({ analysis }) {
           {(analysis.flags || []).map((f, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+              className="rounded-2xl border border-white/10 bg-slate-900/60 p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-sm font-semibold text-slate-900">{f.clause}</div>
+                <div className="text-sm font-semibold text-slate-100">{f.clause}</div>
                 <RiskBadge level={f.level} />
               </div>
-              <div className="mt-2 text-sm text-slate-600">{f.explanation}</div>
+              <div className="mt-2 text-sm text-slate-400">{f.explanation}</div>
             </div>
           ))}
         </div>

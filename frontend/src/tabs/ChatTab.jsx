@@ -13,7 +13,7 @@ function Bubble({ role, children }) {
           "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed",
           isUser
             ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm"
-            : "bg-white text-slate-800 ring-1 ring-slate-200",
+            : "bg-slate-800/60 text-slate-200 ring-1 ring-white/10",
         ].join(" ")}
       >
         {children}
@@ -69,7 +69,7 @@ export function ChatTab({ policyText, setError }) {
                 <button
                   key={q}
                   type="button"
-                  className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-white"
+                  className="rounded-full bg-slate-900/60 px-3 py-1 text-xs font-semibold text-slate-300 ring-1 ring-white/10 hover:bg-slate-800"
                   onClick={() => setInput(q)}
                 >
                   {q}
@@ -79,16 +79,16 @@ export function ChatTab({ policyText, setError }) {
           }
         />
 
-        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-          <div className="h-[420px] overflow-y-auto rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-slate-900/60 p-4 ring-1 ring-white/10">
+          <div className="h-[420px] overflow-y-auto rounded-2xl bg-slate-950/40 p-4 ring-1 ring-white/10">
             <div className="grid gap-3">
               {history.length === 0 ? (
                 <div className="grid place-items-center py-16 text-center">
                   <div className="text-3xl" aria-hidden="true">
                     🤖
                   </div>
-                  <div className="mt-3 text-sm font-semibold text-slate-900">Ask anything about your policy</div>
-                  <div className="mt-1 text-sm text-slate-500">
+                  <div className="mt-3 text-sm font-semibold text-slate-100">Ask anything about your policy</div>
+                  <div className="mt-1 text-sm text-slate-400">
                     Upload or paste your policy first for best results.
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export function ChatTab({ policyText, setError }) {
 
               {loading ? (
                 <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm text-slate-700 ring-1 ring-slate-200">
+                  <div className="inline-flex items-center gap-2 rounded-2xl bg-slate-800/80 px-4 py-3 text-sm text-slate-300 ring-1 ring-white/10">
                     <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
                       <Spinner className="h-3.5 w-3.5" /> Thinking…
                     </span>

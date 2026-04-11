@@ -31,13 +31,18 @@ export function InsightPanel({ policyText, setError }) {
   }
 
   return (
-    <div className="rounded-2xl bg-gradient-to-r from-emerald-50 to-indigo-50 p-5 ring-1 ring-slate-200">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-2xl bg-gradient-to-br from-emerald-500/10 via-slate-900/60 to-indigo-500/10 p-6 ring-1 ring-white/10 backdrop-blur-md shadow-xl relative overflow-hidden group">
+      {/* Glow effect */}
+      <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+      <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-slate-900">Personalized insight</div>
-          <div className="mt-1 text-sm text-slate-600">Optional: tailor advice to your profile.</div>
+          <div className="text-sm font-semibold text-slate-100 tracking-wide flex items-center gap-2">
+            <span className="text-emerald-400">✨</span> Personalized insight
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Optional: tailor advice to your profile.</div>
         </div>
-        <button type="button" className="pp-btn-primary" onClick={() => void run()} disabled={loading}>
+        <button type="button" className="pp-btn-primary shadow-emerald-500/20 hover:shadow-emerald-500/40" onClick={() => void run()} disabled={loading}>
           {loading ? <Spinner className="h-4 w-4" label="Generating" /> : "Get insight"}
         </button>
       </div>
@@ -59,7 +64,7 @@ export function InsightPanel({ policyText, setError }) {
       </div>
 
       {result ? (
-        <div className="mt-4 rounded-2xl bg-white p-4 text-sm leading-relaxed text-slate-800 ring-1 ring-slate-200">
+        <div className="relative mt-4 rounded-2xl bg-slate-900/80 p-5 text-sm leading-relaxed text-slate-300 ring-1 ring-white/10 shadow-inner">
           {result}
         </div>
       ) : null}

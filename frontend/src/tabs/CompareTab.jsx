@@ -47,17 +47,17 @@ export function CompareTab({ policyText, setError }) {
 
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <div className="mb-2 text-sm font-semibold text-slate-900">Policy 1</div>
+            <div className="mb-2 text-sm font-semibold text-slate-100">Policy 1</div>
             <textarea
               rows={10}
               readOnly
               value={policyText || ""}
-              className="pp-textarea bg-slate-50 text-slate-600"
+              className="pp-textarea !bg-slate-900/40 !text-slate-400"
               placeholder="Upload/paste Policy 1 first…"
             />
           </div>
           <div>
-            <div className="mb-2 text-sm font-semibold text-slate-900">Policy 2</div>
+            <div className="mb-2 text-sm font-semibold text-slate-100">Policy 2</div>
             <textarea
               rows={10}
               value={policy2}
@@ -69,7 +69,7 @@ export function CompareTab({ policyText, setError }) {
         </div>
 
         {result ? (
-          <div className="mt-6 rounded-2xl bg-slate-50 p-5 text-sm leading-relaxed text-slate-800 ring-1 ring-slate-200">
+          <div className="mt-6 rounded-2xl bg-slate-900/60 p-5 text-sm leading-relaxed text-slate-300 ring-1 ring-white/10">
             <div className="mb-2 text-xs font-semibold text-slate-500">Result</div>
             <div className="whitespace-pre-wrap">{result}</div>
           </div>

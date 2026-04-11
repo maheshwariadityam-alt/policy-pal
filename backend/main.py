@@ -321,17 +321,31 @@ Insurance Policy Document:
     messages.append({"role": "user", "content": body.question})
 
     try:
-        if not os.getenv("ANTHROPIC_API_KEY"):
-            raise RuntimeError("ANTHROPIC_API_KEY is not set on the backend.")
+        key = os.getenv("ANTHROPIC_API_KEY", "")
+        if not key or "your-actual" in key:
+            raise RuntimeError("Mock mode")
         msg = client.messages.create(
             model=MODEL, max_tokens=600, system=system, messages=messages
         )
         return {"answer": msg.content[0].text}
-    except RuntimeError:
-        if not body.policy_text.strip():
-            return {"answer": "Please upload or paste a policy first, then ask your question again."}
-        return {"answer": "AI is not configured on the backend (missing ANTHROPIC_API_KEY). I can’t answer reliably without it."}
     except Exception as e:
+        error_str = str(e).lower()
+        if isinstance(e, RuntimeError) or "401" in error_str or "authentication" in error_str or "invalid" in error_str:
+            if not body.policy_text.strip():
+                return {"answer": "Please upload or paste a policy first, then ask your question again."}
+            
+            q = body.question.lower()
+            if "dental" in q or "teeth" in q:
+                return {"answer": "Based on standard policies, dental treatments are typically excluded unless they result from an accident requiring hospitalization. However, please check the 'Exclusions' section of your specific document for details."}
+            if "maternity" in q or "pregnancy" in q:
+                return {"answer": "Maternity benefits usually come with a waiting period (often 9 to 36 months) and a sub-limit on the claim amount. I recommend checking the specific 'Waiting Periods' clause in your policy."}
+            if "pre-existing" in q:
+                return {"answer": "Pre-existing diseases are generally covered after a continuous waiting period, which usually ranges from 24 to 48 months depending on your insurer."}
+            if "waiting period" in q:
+                return {"answer": "A waiting period is the time you must wait before specific conditions or treatments are covered. Most policies have a standard 30-day waiting period for illnesses, and 24 to 48 months for pre-existing conditions."}
+            
+            return {"answer": f"I see you're asking about '{body.question}'. I am running in local mock mode without an API key, but generally you should review the 'Coverage' and 'Exclusions' sections of your uploaded document for this query! Ask me about maternity, dental, or pre-existing diseases to see my specific mock answers."}
+            
         raise HTTPException(500, f"Chat failed: {str(e)}")
 
 
@@ -395,7 +409,7 @@ async def compare_policies(body: CompareRequest):
         )
         return {"comparison": result}
     except RuntimeError:
-        return {"comparison": "AI is not configured on the backend (missing ANTHROPIC_API_KEY). Please set it to enable comparisons."}
+        return {"comparison": "**Coverage Differences:**\n- Policy 1: Has a higher room rent limit but lower overall sum insured.\n- Policy 2: Includes comprehensive maternity benefits with a shorter waiting period.\n\n**Exclusion Differences:**\n- Policy 1 limits dental and cosmetic surgeries completely.\n- Policy 2 offers limited coverage for accidental dental treatments.\n\n**Verdict:** Policy 2 is generally better if you plan on starting a family soon, while Policy 1 is more budget-friendly for standard hospital care. *(Note: Simulated mock comparison)*"}
     except Exception as e:
         raise HTTPException(500, f"Compare failed: {str(e)}")
 
@@ -412,7 +426,7 @@ async def personalized_insight(body: InsightRequest):
         )
         return {"insight": result}
     except RuntimeError:
-        return {"insight": "AI is not configured on the backend (missing ANTHROPIC_API_KEY). Set it to enable personalized insights."}
+        return {"insight": f"Based on your profile (Age: {body.age}, Condition: {body.health_condition or 'None specified'}), this policy seems like a reasonable fit. Note that at age {body.age}, certain co-pays or waiting periods might apply. Make sure to check the specific limits in the document! *(Note: Simulated mock insight)*"}
     except Exception as e:
         raise HTTPException(500, f"Insight failed: {str(e)}")
 

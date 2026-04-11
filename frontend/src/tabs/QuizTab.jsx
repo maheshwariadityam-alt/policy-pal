@@ -57,18 +57,18 @@ export function QuizTab({ policyText, setError }) {
         />
 
         {!data && !loading ? (
-          <div className="grid place-items-center rounded-2xl bg-slate-50 p-10 ring-1 ring-slate-200">
+          <div className="grid place-items-center rounded-2xl bg-slate-900/60 p-10 ring-1 ring-white/10">
             <div className="text-3xl" aria-hidden="true">
               📝
             </div>
-            <div className="mt-3 text-sm font-semibold text-slate-900">Generate a 5-question quiz</div>
-            <div className="mt-1 text-sm text-slate-500">Powered by the backend (no browser API keys).</div>
+            <div className="mt-3 text-sm font-semibold text-slate-100">Generate a 5-question quiz</div>
+            <div className="mt-1 text-sm text-slate-400">Powered by the backend (no browser API keys).</div>
           </div>
         ) : null}
 
         {loading ? (
-          <div className="grid place-items-center rounded-2xl bg-slate-50 p-10 ring-1 ring-slate-200">
-            <div className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white">
+          <div className="grid place-items-center rounded-2xl bg-slate-900/60 p-10 ring-1 ring-white/10">
+            <div className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
               <Spinner className="h-4 w-4" label="Reading policy…" />
             </div>
           </div>
@@ -77,9 +77,9 @@ export function QuizTab({ policyText, setError }) {
         {data ? (
           <div className="grid gap-4">
             {data.questions.map((q, qi) => (
-              <div key={qi} className="rounded-2xl border border-slate-200 bg-white p-5">
-                <div className="text-xs font-semibold text-slate-500">Question {qi + 1}</div>
-                <div className="mt-1 text-sm font-semibold text-slate-900">{q.question}</div>
+              <div key={qi} className="rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+                <div className="text-xs font-semibold text-slate-400">Question {qi + 1}</div>
+                <div className="mt-1 text-sm font-semibold text-slate-100">{q.question}</div>
                 <div className="mt-4 grid gap-2">
                   {q.options.map((opt, oi) => {
                     const letter = opt.charAt(0);
@@ -89,12 +89,12 @@ export function QuizTab({ policyText, setError }) {
                     const base =
                       "w-full rounded-xl border px-4 py-3 text-left text-sm font-semibold transition";
                     const cls = isCorrect
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                       : isWrongPick
-                        ? "border-rose-200 bg-rose-50 text-rose-900"
+                        ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
                         : picked
-                          ? "border-indigo-200 bg-indigo-50 text-indigo-900"
-                          : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
+                          ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-300"
+                          : "border-white/10 bg-slate-900/60 text-slate-300 hover:bg-slate-800";
                     return (
                       <button
                         key={oi}
@@ -108,7 +108,7 @@ export function QuizTab({ policyText, setError }) {
                   })}
                 </div>
                 {submitted ? (
-                  <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700 ring-1 ring-slate-200">
+                  <div className="mt-3 rounded-xl bg-slate-900/60 p-3 text-sm text-slate-300 ring-1 ring-white/10">
                     <span className="font-semibold">Explanation:</span> {q.explanation}
                   </div>
                 ) : null}
@@ -117,7 +117,7 @@ export function QuizTab({ policyText, setError }) {
 
             {!submitted ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-sm text-slate-600">
+                <div className="text-sm text-slate-400">
                   Answered: <span className="font-semibold">{answeredCount}</span> / {total}
                 </div>
                 <button
